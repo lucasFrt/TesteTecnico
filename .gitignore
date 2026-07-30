@@ -2,3 +2,9 @@ node_modules/
 dist/
 .env
 /src/generated/prisma
+.agents/
+.claude/
+.windsurf/
+.kiro/
+skills-lock.json
+.gitignore
