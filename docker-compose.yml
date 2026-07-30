@@ -1,0 +1,29 @@
+services:
+  db:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    environment:
+      SA_PASSWORD: "Senha@123"
+      ACCEPT_EULA: "Y"
+    ports:
+      - "1433:1433"
+    healthcheck:
+      test: /opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P "Senha@123" -C -Q "SELECT 1"
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  app:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      PORT: 3000
+      DB_HOST: db
+      DB_INSTANCE: ""
+      DB_NAME: tecnicoteste
+      DB_USER: sa
+      DB_PASSWORD: "Senha@123"
+      DATABASE_URL: "sqlserver://db:1433;database=tecnicoteste;user=sa;password=Senha@123;trustServerCertificate=true"
+    depends_on:
+      db:
+        condition: service_healthy

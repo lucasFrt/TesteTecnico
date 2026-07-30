@@ -1,15 +1,15 @@
 # API de Pessoas - Teste Técnico MedFutura
 
-API REST simples para gerenciamento de pessoas, desenvolvida com Node.js, TypeScript, Express, Prisma e SQL Server.
+API REST para gerenciamento de pessoas com CRUD completo, usando Node.js, TypeScript, Express, Prisma e SQL Server.
 
 ## Tecnologias utilizadas
 
-- Node.js (v18+)
-- TypeScript 7
+- Node.js v22
+- TypeScript
 - Express 5
 - Prisma ORM 7
-- Zod (validação)
-- SQL Server
+- Zod (validação de dados)
+- SQL Server (MS SQL)
 
 ## Como rodar o projeto
 
@@ -21,15 +21,11 @@ npm install
 
 ### 2. Configurar o banco de dados
 
-Crie o banco de dados executando o arquivo `database.sql` no SQL Server Management Studio ou via terminal.
+Crie o banco de dados executando o arquivo `database.sql` no SQL Server Management Studio (SSMS).
 
 ### 3. Configurar variáveis de ambiente
 
-Copie o arquivo `.env.example` para `.env` e ajuste a connection string com suas credenciais:
-
-```bash
-cp .env.example .env
-```
+O arquivo `.env` já contém as configurações padrão. Ajuste as credenciais do banco de dados se necessário.
 
 ### 4. Rodar as migrations do Prisma
 
@@ -116,6 +112,22 @@ Remove uma pessoa do banco de dados.
 **Respostas:**
 - `204` - Pessoa removida (sem corpo na resposta)
 - `400` - Erro na requisição
+
+## Docker
+
+Para rodar com Docker, basta ter o Docker instalado e executar:
+
+```bash
+docker-compose up --build
+```
+
+Isso vai subir o SQL Server e a API automaticamente. A API fica disponível em `http://localhost:3000`.
+
+Na primeira execução, rode a migration para criar as tabelas:
+
+```bash
+docker-compose exec app npx prisma migrate dev --name init
+```
 
 ## Scripts disponíveis
 

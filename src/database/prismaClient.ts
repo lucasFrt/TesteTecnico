@@ -4,8 +4,8 @@ import dotenv from "dotenv";
 
 dotenv.config();
 
-const sqlConfig = {
-  server: "localhost",
+const sqlConfig: any = {
+  server: process.env.DB_HOST || "localhost",
   options: {
     encrypt: false,
     trustServerCertificate: true,
@@ -20,6 +20,12 @@ const sqlConfig = {
     },
   },
 };
+
+// se tiver instancia nomeada (tipo SQLEXPRESS), usa ela em vez da porta
+if (process.env.DB_INSTANCE) {
+  sqlConfig.options.instanceName = process.env.DB_INSTANCE;
+  delete sqlConfig.options.port;
+}
 
 const adapter = new PrismaMssql(sqlConfig);
 const prisma = new PrismaClient({ adapter });
