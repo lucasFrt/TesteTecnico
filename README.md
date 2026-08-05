@@ -1,4 +1,4 @@
-# API de Pessoas - Teste Técnico MedFutura
+# API de Pessoas - Teste Técnico 
 
 API REST para gerenciamento de pessoas com CRUD completo, usando Node.js, TypeScript, Express, Prisma e SQL Server.
 
